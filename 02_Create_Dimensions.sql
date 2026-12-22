@@ -1,0 +1,52 @@
+USE OLIST_ECOMMERCE;
+GO
+
+-- DIM_CUSTOMERS
+CREATE TABLE DW.DIM_CUSTOMERS
+(
+    Customer_Key INT IDENTITY(1,1) PRIMARY KEY,
+    Customer_ID NVARCHAR(50),
+    Customer_Unique_ID NVARCHAR(50),
+    Zip_Code NVARCHAR(20),
+    City NVARCHAR(100),
+    State NVARCHAR(10),
+    Created_Date DATETIME2 DEFAULT GETDATE()
+);
+GO
+
+-- DIM_PRODUCTS
+CREATE TABLE DW.DIM_PRODUCTS
+(
+    Product_Key INT IDENTITY(1,1) PRIMARY KEY,
+    Product_ID NVARCHAR(50),
+    Category_Name NVARCHAR(100),
+    Created_Date DATETIME2 DEFAULT GETDATE()
+);
+GO
+
+-- DIM_SELLERS
+CREATE TABLE DW.DIM_SELLERS
+(
+    Seller_Key INT IDENTITY(1,1) PRIMARY KEY,
+    Seller_ID NVARCHAR(50),
+    Zip_Code NVARCHAR(20),
+    City NVARCHAR(100),
+    State NVARCHAR(10),
+    Created_Date DATETIME2 DEFAULT GETDATE()
+);
+GO
+
+-- DIM_ORDERS
+CREATE TABLE DW.DIM_ORDERS
+(
+    Order_Key INT IDENTITY(1,1) PRIMARY KEY,
+    Order_ID NVARCHAR(50),
+    Order_Status NVARCHAR(50),
+    Purchase_Timestamp DATETIME2,
+    Approved_At DATETIME2,
+    Delivered_Carrier_Date DATETIME2,
+    Delivered_Customer_Date DATETIME2,
+    Estimated_Delivery_Date DATETIME2,
+    Created_Date DATETIME2 DEFAULT GETDATE()
+);
+GO
